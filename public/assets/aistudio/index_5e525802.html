@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C63F2C">
+  <meta name="description" content="KidOL — A free, fullscreen, ad-free English learning website for children ages 3–10 with Explorers, Builders, and Voyagers worlds.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KidOL">
+  <title>KidOL — Free Fullscreen English Learning Website for Kids</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./styles.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to learning content</a>
+
+  <div class="site-wrapper">
+    <!-- Fullscreen Classic Website Header (Always-visible horizontal nav, no mobile app bar) -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="site-brand" data-action="nav" data-tab="home" aria-label="KidOL home">
+          <span class="site-logo" id="header-brand-mark" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 512 512" aria-hidden="true" style="display:block;border-radius:10px;">
+              <rect width="512" height="512" rx="112" fill="#FFE7D6"/>
+              <circle cx="388" cy="122" r="46" fill="#F6B72B"/>
+              <path d="M108 214 Q182 186 256 218 L256 364 Q182 332 108 358 Z" fill="#C63F2C" stroke="#962D1E" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M404 214 Q330 186 256 218 L256 364 Q330 332 404 358 Z" fill="#147A58" stroke="#0E5C42" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M128 232 Q186 210 246 234 L246 342 Q186 318 128 338 Z" fill="#FFFBF5"/>
+              <path d="M384 232 Q326 210 266 234 L266 342 Q326 318 384 338 Z" fill="#FFFBF5"/>
+              <path d="M256 102 L274 146 L320 150 L285 180 L296 226 L256 200 L216 226 L227 180 L192 150 L238 146 Z" fill="#F6B72B" stroke="#945C00" stroke-width="8" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="site-brand-copy">
+            <span class="site-wordmark">KidOL</span>
+            <span class="site-tagline" id="header-tagline">Free English for curious kids</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+
+        <div class="header-actions">
+          <div class="stat-pill stat-pill-star" id="header-stars" aria-live="polite"></div>
+          <button type="button" class="lang-btn" id="open-settings-btn" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <span class="lang-chip" id="header-lang-code">EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fullscreen Website Main Content -->
+    <main id="main-content" class="site-main" tabindex="-1">
+      <div id="boot-fallback" hidden style="max-width:560px;margin:48px auto;padding:28px;background:#FFFFFF;border:1.5px solid #E6DAC8;border-radius:24px;text-align:center;">
+        <h2 style="margin:0 0 8px;color:#C63F2C;font-family:sans-serif;">KidOL failed to load</h2>
+        <p id="boot-fallback-msg" style="margin:0;color:#534C52;font-family:sans-serif;">Make sure <code>index.html</code>, <code>styles.css</code>, and <code>app.bundle.js</code> are uploaded together in the same folder, then refresh the page.</p>
+      </div>
+    </main>
+
+    <!-- Full-Width Editorial Footer -->
+    <footer class="site-footer" id="site-footer"></footer>
+  </div>
+
+  <!-- Language, Free Voice & Comfort Settings Modal -->
+  <div class="dialog-backdrop" id="settings-backdrop" hidden>
+    <div class="dialog-sheet" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title"></div>
+  </div>
+
+  <!-- Guarded Reset Progress Confirmation Dialog -->
+  <div class="dialog-backdrop" id="reset-backdrop" hidden>
+    <div class="dialog-card" id="reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-body"></div>
+  </div>
+
+  <!-- Subtle Accessible Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Dedicated Web-Native Print Worksheet Region (visible only in @media print) -->
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+
+  <noscript>
+    <div style="padding:32px;font-family:sans-serif;text-align:center;">
+      <h1>KidOL</h1>
+      <p>Please enable JavaScript to explore interactive English lessons, stories, free audio, and printable worksheets.</p>
+    </div>
+  </noscript>
+
+  <script src="./app.bundle.js?v=5" defer></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.__kidolBooted) {
+        var box = document.getElementById("boot-fallback");
+        var msg = document.getElementById("boot-fallback-msg");
+        if (box) box.hidden = false;
+        if (msg && window.__kidolBootError) {
+          msg.textContent = "Error: " + window.__kidolBootError;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

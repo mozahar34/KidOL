@@ -1,0 +1,26 @@
+{
+  "name": "KidOL — Free English for Curious Kids",
+  "short_name": "KidOL",
+  "description": "Free, joyful, zero-login English learning web app for ages 3–10 with Explorers, Builders, and Voyagers modes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFBF5",
+  "theme_color": "#C63F2C",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

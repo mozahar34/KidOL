@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fffbf5;
+  --paper: #ffffff;
+  --parchment: #f8f1e6;
+  --surface-subtle: #f0e7d8;
+  --outline: #e6dac8;
+  --outline-strong: #cbbba4;
+
+  --ink: #242124;
+  --ink-secondary: #534c52;
+  --ink-muted: #6b6369;
+
+  --coral: #c63f2c;
+  --coral-bright: #ff725e;
+  --coral-lip: #962d1e;
+  --coral-soft: #ffeae5;
+  --coral-on-soft: #6b1b12;
+
+  --mint: #147a58;
+  --mint-bright: #2bb888;
+  --mint-lip: #0e5c42;
+  --mint-soft: #e5f6ef;
+  --mint-on-soft: #0a4733;
+
+  --sky: #265ec4;
+  --sky-bright: #4f8df7;
+  --sky-lip: #1a4594;
+  --sky-soft: #e8f1ff;
+  --sky-on-soft: #103470;
+
+  --marigold: #945c00;
+  --marigold-bright: #f6b72b;
+  --marigold-lip: #704500;
+  --marigold-soft: #fff4d6;
+  --marigold-on-soft: #4a2e00;
+
+  --lavender: #5b41c7;
+  --lavender-bright: #846ceb;
+  --lavender-lip: #422c9a;
+  --lavender-soft: #f0edff;
+  --lavender-on-soft: #2d1b73;
+
+  --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Hind Siliguri", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+  --font-story: "Andika", "Nunito", ui-rounded, "Hind Siliguri", "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  html[lang="bn"],
+  html[lang="bn"] body,
+  html[lang="bn"] button,
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    font-family: var(--font-bn);
+    line-height: 1.68;
+    letter-spacing: 0;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-en-content {
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+.font-en-display {
+  font-family: var(--font-display);
+  line-height: 1.18;
+}
+
+/* Scoped exclusively to Stories paragraphs/lines across Sprouts, Builders, and Voyagers */
+.story-paragraph {
+  font-family: var(--font-story);
+  font-size: 16pt;
+  line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+html[lang="bn"] .story-paragraph {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+  font-size: 16pt;
+  line-height: 1.82;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(246, 183, 43, 0.24), transparent 36%),
+    radial-gradient(circle at 8% 82%, rgba(43, 184, 136, 0.14), transparent 38%),
+    linear-gradient(180deg, #fff5e8 0%, #fffbf5 100%);
+}
+
+.mint-band-bg {
+  background: linear-gradient(135deg, #eaf8f2 0%, #f8fbf9 55%, #eff5ff 100%);
+}
+
+.lavender-band-bg {
+  background: linear-gradient(135deg, #f3f0ff 0%, #fffbf5 60%, #fff4e6 100%);
+}
+
+.card-lift {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+.btn-press {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease, background-color 140ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.speaking-pulse {
+  animation: gentlePulse 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes gentlePulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+.word-active {
+  background-color: #ffd866;
+  color: #242124;
+  border-radius: 0.45rem;
+  transform: scale(1.06);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dedicated print layout for A4 study worksheets */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
